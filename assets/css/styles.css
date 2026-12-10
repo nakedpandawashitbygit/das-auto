@@ -794,6 +794,70 @@ body.is-locked {
   background: rgba(255, 106, 26, 0.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6a1a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.2 4.2L19 7'/%3E%3C/svg%3E") center / 13px no-repeat;
 }
 
+/* ---------- Story quote ---------- */
+
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.36fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(48px, 6vw, 84px);
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius-lg);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.story::before {
+  content: "“";
+  position: absolute;
+  top: clamp(-40px, -3vw, -20px);
+  right: clamp(16px, 3vw, 48px);
+  font-size: clamp(140px, 18vw, 220px);
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 106, 26, 0.14);
+  pointer-events: none;
+}
+
+.story__label {
+  position: relative;
+  z-index: 1;
+}
+
+.story__quote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.story__quote p {
+  max-width: 60ch;
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  line-height: 1.55;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.story__quote footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.story__quote footer::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--accent);
+}
+
 /* ---------- Features ---------- */
 
 .advantages {
@@ -1498,6 +1562,11 @@ body.is-locked {
 
   .about__media {
     max-width: 640px;
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .booking__grid {
