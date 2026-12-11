@@ -1,0 +1,167 @@
+/* Сезонная страница «Шиномонтаж» */
+
+.hero--short {
+  min-height: 78svh;
+  padding-top: calc(var(--header-h) + 48px);
+  padding-bottom: 48px;
+}
+
+.hero--short .hero__title {
+  font-size: clamp(2.4rem, 6.4vw, 4.4rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.step {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.step__num {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.step h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.step p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.includes__grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+
+.includes__text {
+  margin: 16px 0 24px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.includes__grid .checklist {
+  margin-bottom: 30px;
+}
+
+.includes__note {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius-lg);
+  background: var(--paper-2);
+}
+
+.includes__note h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+.includes__note ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.includes__note p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.faq {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+
+.faq__item {
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.faq__item summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.faq__item[open] summary::after {
+  content: "−";
+}
+
+.faq__item p {
+  max-width: 70ch;
+  padding: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.season-contacts__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+
+.season-contacts__cards {
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 980px) {
+  .includes__grid,
+  .season-contacts__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero--short {
+    min-height: 70svh;
+  }
+}
+
+@media (max-width: 720px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -101,7 +101,7 @@
         <p class="hero__lead">Комплексный ремонт автомобиля по доступным ценам и с высоким уровнем качества. От шиномонтажа до ремонта двигателя — берёмся за задачи любой сложности.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#booking">Записаться на сервис</a>
-          <a class="btn btn--ghost" href="#services">Наши услуги</a>
+          <button class="btn btn--ghost" type="button" data-callback>Позвоните мне</button>
         </div>
 
         <ul class="hero__stats">
@@ -194,6 +194,14 @@
               <button class="service-card__more" type="button" data-service="climate">Подробнее</button>
             </div>
           </article>
+        </div>
+
+        <div class="season-promo reveal">
+          <div class="season-promo__text">
+            <strong>Сезонный шиномонтаж</strong>
+            <span>Смена шин, монтаж и балансировка по записи — отдельная страница с деталями.</span>
+          </div>
+          <a class="btn btn--dark btn--sm" href="shinomontazh/">Подробнее</a>
         </div>
       </div>
     </section>
@@ -323,16 +331,21 @@
           <p class="booking__lead">Оставьте номер телефона — перезвоним, уточним детали и подберём удобное время. Или позвоните сами:</p>
           <a class="booking__phone" href="tel:+79063456788">+7 (906) 345-67-88</a>
           <p class="booking__note">Мы всегда на связи и ждём вашего звонка по любым вопросам и записи.</p>
+          <button class="booking__callback" type="button" data-callback>Или закажите обратный звонок →</button>
         </div>
 
         <form class="booking__form reveal" id="bookingForm" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Компания</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="field">
             <label for="name">Как вас зовут</label>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="Имя" required>
           </div>
           <div class="field">
             <label for="phone">Телефон</label>
-            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" data-phone required>
           </div>
           <div class="field">
             <label for="service">Услуга</label>
@@ -399,6 +412,7 @@
             </a>
 
             <a class="btn btn--dark btn--block" href="https://2gis.ru/samara/geo/70030076589229131" target="_blank" rel="noopener">Как добраться — 2ГИС</a>
+            <button class="btn btn--ghost btn--block btn--ghost-dark" type="button" data-callback>Перезвоните мне</button>
           </div>
 
           <div class="map">
@@ -423,6 +437,7 @@
         <a href="#services">Услуги</a>
         <a href="#about">О сервисе</a>
         <a href="#gallery">Галерея</a>
+        <a href="shinomontazh/">Шиномонтаж</a>
         <a href="#booking">Запись</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -450,6 +465,49 @@
     </div>
   </dialog>
 
+  <div class="callbar" role="navigation" aria-label="Быстрые действия">
+    <a class="callbar__btn" href="tel:+79063456788">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 3.8c.7 0 1.3.4 1.5 1.1l.9 2.4c.2.6.1 1.2-.4 1.7l-1.1 1.1a12.3 12.3 0 0 0 5.4 5.4l1.1-1.1c.4-.4 1.1-.6 1.7-.4l2.4.9c.7.2 1.1.8 1.1 1.5v2.2c0 1-.9 1.9-1.9 1.8C10.6 20.6 3.4 13.4 2.6 4.7c-.1-1 .8-1.9 1.8-1.9h4.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>Позвонить</span>
+    </a>
+    <a class="callbar__btn" href="https://wa.me/79063456788?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%B0%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%20D.A.S" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .3.1.4.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.4.7 1.5 1.8 2.6 2.2.3.1.4 0 .5-.1l.6-.6c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.2.3.4v.5c0 .3-.2.6-.5.8-.5.3-1.2.5-1.9.4-2.9-.5-5.6-3.1-6.3-5.9-.2-.7 0-1.4.2-1.9Z" fill="currentColor"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="callbar__btn callbar__btn--accent" href="#booking">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Записаться</span>
+    </a>
+  </div>
+
+  <dialog class="modal modal--callback" id="callbackModal" aria-labelledby="callbackTitle">
+    <button class="modal__close" type="button" aria-label="Закрыть" data-callback-close>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <form class="callback-form" id="callbackForm" novalidate>
+      <h3 id="callbackTitle">Перезвоним вам</h3>
+      <p class="callback-form__lead">Оставьте номер — свяжемся, ответим на вопросы и подберём удобное время.</p>
+      <div class="hp" aria-hidden="true">
+        <label for="cbCompany">Компания</label>
+        <input id="cbCompany" name="company" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="cbName">Как вас зовут <span class="field__hint">— необязательно</span></label>
+        <input id="cbName" name="name" type="text" autocomplete="name" placeholder="Имя">
+      </div>
+      <div class="field">
+        <label for="cbPhone">Телефон</label>
+        <input id="cbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" data-phone required>
+      </div>
+      <label class="checkbox">
+        <input id="cbConsent" name="consent" type="checkbox" required>
+        <span>Согласен на обработку персональных данных</span>
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">Жду звонка</button>
+      <p class="form-status" id="callbackStatus" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox__close" type="button" aria-label="Закрыть" data-lightbox-close>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -473,6 +531,7 @@
     <span data-key="climate" data-title="Ремонт и обслуживание климатических систем" data-img="assets/img/service-climate.jpg">Ремонт и обслуживание климатических систем автомобилей любых марок и моделей, чтобы обеспечить комфортное и приятное вождение в любое время года.</span>
   </template>
 
+  <script src="assets/js/config.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>
